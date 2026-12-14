@@ -156,7 +156,7 @@ cmake --build build
 - **闭包和调用：** lambda 创建捕获定义时环境的过程；
 - **数值：** 提供 `+ - * / = < > <= >=`，支持整数与精确有理数。
 - **列表与谓词：** 提供 `cons car cdr list pair? null? list? not boolean? number? symbol? eq? equal?`。
-- **输出：**提供 `display`、`write`、`newline`。`display` 输出字符串内容，`write` 输出可读表示；输出操作返回 Void。
+- **输出：** 提供 `write`、`newline`。`write` 输出可读表示；输出操作返回 Void。
 
 过程参数、数字、相等性和其他运行时规则见 [OurScheme：Evaluator](OurScheme.md#subtask-3--evaluator在环境中求值-ast)。自行检查词法遮蔽、递归、闭包、数值运算和过程调用。
 
