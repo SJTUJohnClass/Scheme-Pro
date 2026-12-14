@@ -17,7 +17,7 @@
 
 各阶段的详细语义、支持范围和错误边界以 [OurScheme.md](OurScheme.md) 为最终解释；非法输入及无法执行的操作应报错，虽然我们给出exception，但**不要求错误分类、特定异常子类或消息**。良好的错误报告可以增加诊断信息帮助调试，在CR时我会检查。
 
-代码实现共 80 分：Reader 20、Analyzer 20、Evaluation 20、交互循环 5、Expander 15；Subtask 0 是后续任务的构建前提，不单独计分。CodeReview 部分 25 分。Bonus 三选一，额外 5 分每个，封顶10分，可计入CodeReview部分，总分最高 **100** 不溢出。
+代码实现共 80 分：Reader 20、Analyzer 20、Evaluation 20、交互循环 5、Expander 15；Subtask 0 是后续任务的构建前提，不单独计分。CodeReview 部分 25 分。Bonus 四选一，额外 5 分每个，封顶10分，可计入CodeReview部分，总分最高 **100** 不溢出。
 
 ## 构建和起始代码
 
@@ -189,7 +189,7 @@ cmake --build build
 - `std::cout`、`std::cerr` 可分别输出结果和诊断，`std::flush` 可刷新提示。
 - 区分输入结束和读取不完整 datum；不要无条件吞掉错误。
 
-## Subtask 5 — Expander：派生形式和宏（20 分）
+## Subtask 5 — Expander：派生形式和宏（15 分）
 
 在 Analyzer 之前将派生语法转换成核心表达式。展开处理的是语法 datum，完成后把 Expander 接入交互循环。
 
