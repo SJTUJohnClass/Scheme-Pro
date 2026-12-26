@@ -2,6 +2,9 @@
 // Created by Albus on 2026/11/29.
 //
 #include "Datum.h"
+
+#include <stdexcept>
+
 namespace Datum_Utility
 {
     void DatumBase::write(std::ostream&) const
