@@ -169,9 +169,9 @@ Scheme 是 Lisp 家族的一种语言。它以简洁的表达式语法、过程�
 常见特点包括：
 
 - **S表达式：** 运算符写在操作数之前，例如 `(+ 2 3)`。
-- **Procedure是first class value：** 过程能放进变量、作为参数传递，也能由其他过程返回，作为及本泪下存在。
+- **Procedure是first class value：** 过程能放进变量、作为参数传递，也能由其他过程返回，作为基本类型存在。
 - **静态词法作用域：** 变量的绑定由程序结构中定义它的位置决定而非运行时。
-- **Datum=Program** 代码即数据，数据即代码；二者在Scheme中通过S-表达式统一表示，程序不过是对S-表达式求值，得到的结果是数据，也一般是是合法的S-表达式或者字面量。
+- **Datum=Program** 代码即数据，数据即代码；二者在Scheme中通过S-表达式统一表示，程序不过是对S-表达式求值，得到的结果是数据，也一般是合法的S-表达式或者字面量。
 
 这些特点不代表所有 Scheme 实现都具有相同的性能、库或完整标准覆盖范围。由于宏的强大扩展能力，不同的Scheme解释器可以支持不同的库语法和原语过程，本次项目的支持文档位于[OurScheme.md](OurScheme.md),该文档总结了边界情况，用于后期实现时的细节查找。
 
@@ -247,7 +247,7 @@ Pair(a, Pair(b, Pair(c, ())))
 
 ### 3.4  Symbol
 
-在 Scheme 中，符号（Symbol）是最常见的原子类型之一。符号用于表示变量名(Variable)和关键字(Syntatic Word)。
+在 Scheme 中，符号（Symbol）是最常见的原子类型之一。符号用于表示变量名(Variable)和关键字(Syntactic Word)。
 
 C++学习引用和内存的时候我们知道变量是存在内存中的一个地址，变量名是一个标识符，它指向这个地址。我们可以通过变量名访问和修改内存中的值。
 
@@ -259,9 +259,9 @@ Scheme的存储结构也是一样的，对于变量，Scheme语言认为其在�
 
 > Scheme的理念是尽可能减少底层细节对程序员的干扰，所以选择将内存分配和变量名的绑定交给解释器来处理，程序员只需要关心变量名和它的值而无需关心内存问题。
 
-Syntatic Word是Scheme语言的关键字，它们是一些不可或缺的或者特殊意义的符号，用于表示**特定的语法结构**和**控制流**。核心Syntatic Word包括`if`、`define`、`lambda` `set!`，常见包括`Let`,`Let*`,`Letrec`等。
+Syntactic Word是Scheme语言的关键字，它们是一些不可或缺的或者特殊意义的符号，用于表示**特定的语法结构**和**控制流**。核心Syntactic Word包括`if`、`define`、`lambda` `set!`，常见包括`Let`,`Let*`,`Letrec`等。
 
-> 事实上，Syntatic Word存在一组核心语法，通过这组核心语法能够利用Macro规则和Continuation规则获得大量的方便的函数和控制流，
+> 事实上，Syntactic Word存在一组核心语法，通过这组核心语法能够利用Macro规则和Continuation规则获得大量的方便的函数和控制流，
 > 许多解释器提供的所谓额外支持，便是提前指定了这些，形成所谓Library Syntax，方便使用。
 ### 3.5 Datum is Program,Program is Datum
 
@@ -495,7 +495,7 @@ F3: y → 5   ──父──▶ F1 ──父──▶ Global
 
 这里 `(syntax-rules () ...)` 中的 `()` 是**字面标识符列表**，示例中暂时为空；后面是一条规则，由**模式** `(when test body)` 和**模板** `(if test body #f)` 组成。
 
-遇到 `(when (> n 0) n)` 时，宏系统先按模式匹配调用：宏名 `when` 标识这条红规则，模式变量 `test` 匹配到ListDatum `(> n 0)`，`body` 匹配到 `n`。随后把这些片段放入模板，得到：
+遇到 `(when (> n 0) n)` 时，宏系统先按模式匹配调用：宏名 `when` 标识这条宏规则，模式变量 `test` 匹配到ListDatum `(> n 0)`，`body` 匹配到 `n`。随后把这些片段放入模板，得到：
 
 ```scheme
 (if (> n 0) n #f)
