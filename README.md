@@ -118,7 +118,7 @@ cmake --build build
 - 读取空表、嵌套表和点对。例如 `(a b)` 是以空表结尾的列表，`(a . b)` 是一个 Pair
 - 将 `'x` 读为 `(quote x)`；
 
-具体字符、数字和列表规则见 [OurScheme：Reader](OurScheme.md#subtask-1--reader从字符得到-datum)。自行检查嵌套结构、多 datum 输入以及不完整和非法输入。Datum 的类型和构造函数见 `Datum.h`，可以用 `Datum_Utility` 中的辅助函数wirte创建和检查 Datum。
+具体字符、数字和列表规则见 [OurScheme：Reader](OurScheme.md#subtask-1--reader从字符得到-datum)。自行检查嵌套结构、多 datum 输入以及不完整和非法输入。Datum 的类型和构造函数见 `Datum.h`，可以用 `Datum_Utility` 中的辅助函数write创建和检查 Datum。
 
 **C++ implementation hints：**
 
