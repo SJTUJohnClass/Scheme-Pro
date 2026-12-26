@@ -34,9 +34,9 @@ namespace Lexer{
     /**
      * @brief  the following functions are used to validate symbols and numbers in the Scheme language.
      */
-    static bool validSymbol(const std::string& symbol);
-    static std::optional< std::variant<int,std::pair<int,int>>> validNumber(const std::string& number);
-    static bool digit_check(size_t radix,char ch);
+    bool validSymbol(const std::string& symbol);
+    std::optional< std::variant<int,std::pair<int,int>>> validNumber(const std::string& number);
+    bool digit_check(size_t radix,char ch);
 }
 namespace Reader
 {
