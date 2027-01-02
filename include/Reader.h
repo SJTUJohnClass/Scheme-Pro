@@ -20,7 +20,7 @@ namespace Reader {
     std::istream& in_;
     int line_ = 1;
   };
-  std::optional<Datum_Utility::Datum> try_read_datum(CharStream&);
+  std::optional<Datum_Utility::Datum> read_datum(CharStream&);
 
 }  // namespace Reader
 #endif
