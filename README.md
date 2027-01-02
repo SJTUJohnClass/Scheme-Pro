@@ -3,7 +3,7 @@
 > SJTU CS1965-01 2026Fall 第四次大作业
 > 
 > 本次大作业受启发于CS61A，预计验收时间12月25日，
->
+> 
 > 本作业实现 [OurScheme.md](OurScheme.md) 定义的 Scheme 子集。
 
 > 助教已实现过所有程序，但是该项目还是不算完善（比如测试覆盖深度、OurScheme.md文档的完整性验证，因为是从无到有先实现然后写的readme等内容）
@@ -326,6 +326,6 @@ Git 提交历史的组织与管理，作为git主讲，我希望更多的人能�
 
 
 ### Acknowledgement:
-Developed by 2025级肖睿铭 [@albus](mailto:albus.xiao@sjtu.edu.cn)
+Developed by 2025级肖睿铭 [@albus](mailto:albus.xiao@sjtu.edu.cn),CR question set and project reference implementation is not included in this repository.
 
 Thanks to 2026级宛建宇 [@SDY](mailto:purplecloud@sjtu.edu.cn) ,感谢他在第一轮实现过程中的积极反馈和谏言。
